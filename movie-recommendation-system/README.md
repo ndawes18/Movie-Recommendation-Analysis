@@ -1,15 +1,10 @@
 # Movie Recommendation System
 
-## Overview
-Demo of content-based and simple collaborative filtering recommenders on a tiny dataset.
+Demo project for recommenders.
 
-## Files
-- `movie_recommender.py`: prints content and collaborative recommendations
+        ## Data Source
 
-## Run
-```bash
-python movie_recommender.py
-```
+- **MovieLens (100K/1M/20M)** — GroupLens: https://grouplens.org/datasets/movielens/
 
-## Dependencies
-pandas, scikit-learn
+**Notes:** The project ships with a tiny inline sample. Download MovieLens CSVs and point the app or scripts to `data/raw/movies.csv` and `data/raw/ratings.csv`.
+

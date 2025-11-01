@@ -1,6 +1,3 @@
-"""Movie Recommender Demo (content + collaborative)
-Run: python movie_recommender.py
-"""
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -58,12 +55,5 @@ def collaborative_recommender(ratings, movies, target_user, top_k_users=2, n_rec
     agg = candidates.groupby('movieId')['rating'].mean().sort_values(ascending=False)
     return movies.set_index('movieId').loc[agg.index][['title']].assign(score=agg.values).reset_index().head(n_recs)
 
-def main():
-    movies, ratings = create_sample_data()
-    print('=== Content-based recommendations for Inception ===')
-    print(content_recommender(movies, 'Inception (2010)', k=4))
-    print('\n=== Collaborative recommendations for user 1 ===')
-    print(collaborative_recommender(ratings, movies, target_user=1, top_k_users=2, n_recs=5))
-
-if __name__ == '__main__':
-    main()
+if __name__=='__main__':
+    m,r = create_sample_data(); print(content_recommender(m,'Inception (2010)',k=3)); print(collaborative_recommender(r,m,1))
